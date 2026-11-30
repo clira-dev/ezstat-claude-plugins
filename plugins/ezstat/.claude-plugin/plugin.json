@@ -1,0 +1,35 @@
+{
+  "name": "ezstat",
+  "displayName": "EzStat",
+  "version": "1.0.0",
+  "description": "Record counters and values, read stats, ask questions about your metrics, and set webhook or Slack alerts with EzStat, a simple hosted metrics API.",
+  "author": {
+    "name": "EzStat",
+    "email": "hello@ezstat.dev",
+    "url": "https://ezstat.dev/?ref=claude-plugin"
+  },
+  "homepage": "https://ezstat.dev/mcp?ref=claude-plugin",
+  "repository": "https://github.com/clira-dev/ezstat-claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "metrics",
+    "monitoring",
+    "analytics",
+    "observability",
+    "statsd",
+    "stathat",
+    "alerts",
+    "mcp",
+    "ezstat"
+  ],
+  "privacyPolicyUrl": "https://ezstat.dev/privacy?ref=claude-plugin",
+  "userConfig": {
+    "api_key": {
+      "type": "string",
+      "title": "EzStat API key",
+      "description": "Your EzStat API key. Create one free (no card) at https://ezstat.dev/?ref=claude-plugin",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}
