@@ -1,0 +1,28 @@
+{
+  "name": "ezstat",
+  "description": "EzStat plugins: simple metrics and alerts for your agent and your code.",
+  "owner": {
+    "name": "EzStat",
+    "email": "hello@ezstat.dev"
+  },
+  "plugins": [
+    {
+      "name": "ezstat",
+      "source": "./plugins/ezstat",
+      "description": "Record counters and values, read stats, ask questions about your metrics, and set webhook or Slack alerts with EzStat, a simple hosted metrics API.",
+      "category": "monitoring",
+      "homepage": "https://ezstat.dev/mcp?ref=claude-plugin",
+      "keywords": [
+        "metrics",
+        "monitoring",
+        "analytics",
+        "observability",
+        "statsd",
+        "stathat",
+        "alerts",
+        "mcp",
+        "ezstat"
+      ]
+    }
+  ]
+}
