@@ -2,7 +2,7 @@
 name: ezstat-metrics
 description: Record and read app metrics with EzStat, a simple hosted metrics API. Use when the user wants to count an event (signups, orders, errors, deploys, agent runs), record a value (latency, queue depth, cost), see or chart how a number changes over time, ask a question about their stats, set a webhook or Slack threshold alert, or migrate StatHat or StatsD-style instrumentation. Works through the EzStat MCP tools when they are connected, or plain curl against api.ezstat.dev.
 license: MIT
-compatibility: Needs network access to api.ezstat.dev (or mcp.ezstat.dev for MCP) and an EzStat API key in EZSTAT_API_KEY. curl for the HTTP path; Node.js 18+ only for the local npx MCP server.
+compatibility: Needs network access to api.ezstat.dev (or mcp.ezstat.dev for MCP, which is on paid plans) and an EzStat API key in EZSTAT_API_KEY. curl for the HTTP path; Node.js 18+ only for the local npx MCP server.
 metadata:
   homepage: "https://ezstat.dev/?ref=claude-plugin"
   docs: "https://ezstat.dev/docs?ref=claude-plugin"
@@ -28,9 +28,9 @@ needs no card). Never print the key, commit it, or put it in a URL.
 
 ## 2. Pick the path
 
-1. **MCP tools available?** If tools named `track_metric`, `read_stat`,
-   `list_stats`, `ask_ezstat`, `create_alert`, `list_alerts` or `delete_alert`
-   are connected, use them. See [references/mcp-tools.md](references/mcp-tools.md).
+1. **MCP tools available?** MCP is on paid plans. If tools named `track_metric`,
+   `read_stat`, `list_stats`, `ask_ezstat`, `create_alert`, `list_alerts` or
+   `delete_alert` are connected, use them. See [references/mcp-tools.md](references/mcp-tools.md).
 2. **Otherwise use HTTP** with curl or the language's HTTP client, as below.
    Full endpoint notes are in [references/api.md](references/api.md).
 
@@ -70,9 +70,10 @@ The helper script does the same with less typing:
   User-Agents are blocked at the edge with a bare 403 (error code 1010). Set any
   other User-Agent, ideally naming the service (`my-app/1.0`). curl, requests,
   fetch, Go and Java defaults all work.
-- **Plan limits:** at the monthly datapoint limit, new points are refused with
-  "datapoint limit reached" until the daily reset. A new stat name past the plan's
-  stat count is refused. Nothing already stored is deleted.
+- **Plan limits:** at the monthly datapoint limit, new points are rejected, not
+  dropped, with `{"status":"error","msg":"datapoint limit reached ..."}` on `/ez`
+  (HTTP 200 by default, or 429 if you sent `X-EzStat-Strict: 1`). A new stat name
+  past the plan's stat count is also refused. Nothing already stored is deleted.
 
 ## 4. Read metrics (HTTP)
 
@@ -96,7 +97,8 @@ For a free-form question across stats ("what spiked yesterday?"), use the
 
 Threshold alerts deliver to a webhook or Slack and are available on the Indie
 plan and above (not on Free). Create and manage them with the MCP tools
-`create_alert`, `list_alerts` and `delete_alert`, or in the dashboard.
+`create_alert`, `list_alerts` and `delete_alert` (MCP is on paid plans), or in
+the dashboard. There is no public alerts REST API.
 Conditions: `above`, `below`, `pct_change`, `heartbeat`, `missing_data`,
 `sustained`. The stat must already exist, and the webhook must be a public
 HTTPS URL. Email delivery is coming soon, so don't promise it.
@@ -110,9 +112,10 @@ Good defaults:
 
 StatHat-style code keeps working by changing the base URL to
 `https://api.ezstat.dev`: the `/ez`, `/c` and `/v` endpoints accept the same
-fields. Add the header `X-EzStat-Strict: 1` to get real HTTP status codes
-instead of a 200 with the verdict in the body. For new code, prefer the v1
-routes above. Migration guide: https://ezstat.dev/migrate/stathat?ref=claude-plugin
+fields. `/ez` error bodies are `{status, msg}`: a rejection is HTTP 200
+`{"status":"error","msg":"..."}` unless you add `X-EzStat-Strict: 1` (429 when
+the datapoint quota is exceeded). For new code, prefer the v1 routes above
+(v1 errors use `{error: string}`). Migration guide: https://ezstat.dev/migrate/stathat?ref=claude-plugin
 
 ## 7. Instrumenting code
 
