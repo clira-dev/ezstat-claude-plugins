@@ -15,7 +15,8 @@ Full reference: https://ezstat.dev/docs?ref=claude-plugin and https://ezstat.dev
 | `GET /api/v1/health` | Health check | none |
 
 v1 routes return real HTTP status codes: 200 with `{"status":"ok"}` when stored,
-4xx or 5xx when not.
+4xx or 5xx when not. v1 error bodies are `{error: string}`. There is no public
+alerts API; do not call `/api/v1/alerts`.
 
 ## StatHat-compatible routes
 
@@ -42,5 +43,5 @@ retry safe: send the same `t` and `ikey` on every attempt.
 | 403 with `error code: 1010`, no JSON body | Blocked default User-Agent (`Python-urllib/*`, `libwww-perl/*`) | Set a custom User-Agent |
 | `invalid timestamp: too far in the future` | Milliseconds sent, or a skewed clock | Send Unix seconds |
 | `invalid timestamp: before 2000-01-01` | Unset or null timestamp sent as 0 | Omit `t` or fix the variable |
-| `datapoint limit reached` | Plan's monthly allowance used for today | Wait for the daily reset or upgrade |
+| `datapoint limit reached` | Plan's monthly allowance used; the write is rejected, not dropped | Wait for the daily reset or upgrade |
 | Count sent to a value stat, or the reverse | One name, one kind | Use a new name or the right field |
