@@ -2,7 +2,6 @@
 
 The EzStat MCP server exposes seven tools. MCP works on every plan, within plan limits. Two ways to connect:
 
-
 - **Hosted (no install):** Streamable HTTP at `https://mcp.ezstat.dev`. Send the
   user's key as `Authorization: Bearer <EZSTAT_API_KEY>` on every request.
 - **Local:** `npx -y ezstat-mcp-server` with `EZSTAT_API_KEY` in its environment
