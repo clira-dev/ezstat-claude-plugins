@@ -2,7 +2,7 @@
 name: ezstat-metrics
 description: Record and read app metrics with EzStat, a simple hosted metrics API. Use when the user wants to count an event (signups, orders, errors, deploys, agent runs), record a value (latency, queue depth, cost), see or chart how a number changes over time, ask a question about their stats, set a webhook or Slack threshold alert, or migrate StatHat or StatsD-style instrumentation. Works through the EzStat MCP tools when they are connected, or plain curl against api.ezstat.dev.
 license: MIT
-compatibility: Needs network access to api.ezstat.dev (or mcp.ezstat.dev for MCP, which is on paid plans) and an EzStat API key in EZSTAT_API_KEY. curl for the HTTP path; Node.js 18+ only for the local npx MCP server.
+compatibility: Needs network access to api.ezstat.dev (or mcp.ezstat.dev for MCP, which works on every plan, within plan limits) and an EzStat API key in EZSTAT_API_KEY. curl for the HTTP path; Node.js 18+ only for the local npx MCP server.
 metadata:
   homepage: "https://ezstat.dev/?ref=claude-plugin"
   docs: "https://ezstat.dev/docs?ref=claude-plugin"
@@ -28,7 +28,7 @@ needs no card). Never print the key, commit it, or put it in a URL.
 
 ## 2. Pick the path
 
-1. **MCP tools available?** MCP is on paid plans. If tools named `track_metric`,
+1. **MCP tools available?** MCP works on every plan, within plan limits. If tools named `track_metric`,
    `read_stat`, `list_stats`, `ask_ezstat`, `create_alert`, `list_alerts` or
    `delete_alert` are connected, use them. See [references/mcp-tools.md](references/mcp-tools.md).
 2. **Otherwise use HTTP** with curl or the language's HTTP client, as below.
@@ -97,7 +97,7 @@ For a free-form question across stats ("what spiked yesterday?"), use the
 
 Threshold alerts deliver to a webhook or Slack and are available on the Indie
 plan and above (not on Free). Create and manage them with the MCP tools
-`create_alert`, `list_alerts` and `delete_alert` (MCP is on paid plans), or in
+`create_alert`, `list_alerts` and `delete_alert` (MCP works on every plan, within plan limits), or in
 the dashboard. There is no public alerts REST API.
 Conditions: `above`, `below`, `pct_change`, `heartbeat`, `missing_data`,
 `sustained`. The stat must already exist, and the webhook must be a public
