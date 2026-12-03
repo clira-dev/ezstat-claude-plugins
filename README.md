@@ -13,7 +13,6 @@ This package lets your AI agent record and read metrics and manage alerts.
   values, read stats, set alerts, and instrument code safely (curl or MCP).
 - **EzStat MCP server** (works on every plan, within plan limits) with seven tools:
 
-
 | Tool | What it does |
 | --- | --- |
 | `track_metric` | Record a counter increment or a value |
@@ -46,7 +45,6 @@ Keep the key out of git; every option below reads it from your settings or envir
 ## Plans
 
 Free $0 (no card, 10 stats, 300,000 datapoints/month, 30-day retention). Indie $19, Pro $49, Scale $99 per month (USD). Threshold alerts by webhook or Slack from Indie up; Smart Alerts on Pro. MCP works on every plan, within plan limits. Email alerts are coming soon. See https://ezstat.dev/pricing?ref=claude-plugin.
-
 
 ## Links
 
