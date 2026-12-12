@@ -10,7 +10,7 @@ This package lets your AI agent record and read metrics and manage alerts.
 ## What's inside
 
 - **Skill `ezstat-metrics`:** teaches the agent when and how to record counters and
-  values, read stats, set alerts, and instrument code safely (curl or MCP).
+  values, read stats, set alerts, and instrument code safely (MCP tools, or curl examples).
 - **EzStat MCP server** (works on every plan, within plan limits) with seven tools:
 
 | Tool | What it does |
@@ -36,11 +36,8 @@ Claude Code asks for your EzStat API key when the plugin is enabled and keeps it
 secure storage. The plugin connects to the hosted MCP server at `https://mcp.ezstat.dev`,
 so there is nothing else to install.
 
-Prefer a local server? Run `claude mcp add ezstat --env EZSTAT_API_KEY=YOUR_KEY -- npx -y ezstat-mcp-server`
-instead of the plugin's hosted server.
-
 You need an EzStat API key: create one at https://ezstat.dev/?ref=claude-plugin (the Free plan needs no card). MCP works on every plan, within plan limits.
-Keep the key out of git; every option below reads it from your settings or environment.
+Keep the key out of git and out of chat.
 
 ## Plans
 

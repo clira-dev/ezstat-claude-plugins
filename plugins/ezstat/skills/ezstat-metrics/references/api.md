@@ -1,7 +1,11 @@
 # EzStat HTTP API notes
 
-Base URL: `https://api.ezstat.dev`. Auth: `Authorization: Bearer $EZSTAT_API_KEY`.
+Base URL: `https://api.ezstat.dev`. Auth: `Authorization: Bearer YOUR_API_KEY`
+(replace `YOUR_API_KEY` with your EzStat API key).
 Full reference: https://ezstat.dev/docs?ref=claude-plugin and https://ezstat.dev/llms.txt?ref=claude-plugin
+
+From Claude, prefer the EzStat MCP tools (see [mcp-tools.md](mcp-tools.md));
+the plugin's MCP connection already carries the key from the plugin settings.
 
 ## v1 routes (preferred for new code)
 
@@ -25,11 +29,11 @@ Use these only for existing StatHat code; change the base URL and keep the field
 ```bash
 # /ez: counter or value by stat name, key in the form body
 curl -sS -X POST https://api.ezstat.dev/ez -H "X-EzStat-Strict: 1" \
-  -d "ezkey=$EZSTAT_API_KEY" -d "stat=orders" -d "count=1"
+  -d "ezkey=YOUR_API_KEY" -d "stat=orders" -d "count=1"
 
 # /c (counter) and /v (value): stat in `key`, API key in `ukey`
-curl -sS -X POST https://api.ezstat.dev/c -d "key=api_requests" -d "ukey=$EZSTAT_API_KEY" -d "count=1"
-curl -sS -X POST https://api.ezstat.dev/v -d "key=response_time" -d "ukey=$EZSTAT_API_KEY" -d "value=142"
+curl -sS -X POST https://api.ezstat.dev/c -d "key=api_requests" -d "ukey=YOUR_API_KEY" -d "count=1"
+curl -sS -X POST https://api.ezstat.dev/v -d "key=response_time" -d "ukey=YOUR_API_KEY" -d "value=142"
 ```
 
 On `/ez`, a rejection arrives as HTTP 200 with the verdict in the body unless

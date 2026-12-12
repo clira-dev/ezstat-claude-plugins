@@ -1,7 +1,7 @@
 {
   "name": "ezstat",
   "displayName": "EzStat",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Record counters and values, read stats, ask questions about your metrics, and set webhook or Slack alerts with EzStat, a simple hosted metrics API.",
   "author": {
     "name": "EzStat",
@@ -22,7 +22,7 @@
     "mcp",
     "ezstat"
   ],
-  "privacyPolicyUrl": "https://ezstat.dev/privacy?ref=claude-plugin",
+  "privacyPolicyUrl": "https://ezstat.dev/privacy",
   "userConfig": {
     "api_key": {
       "type": "string",

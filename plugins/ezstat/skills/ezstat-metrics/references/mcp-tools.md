@@ -1,11 +1,11 @@
 # EzStat MCP tools
 
-The EzStat MCP server exposes seven tools. MCP works on every plan, within plan limits. Two ways to connect:
+The EzStat MCP server exposes seven tools. MCP works on every plan, within plan limits.
 
-- **Hosted (no install):** Streamable HTTP at `https://mcp.ezstat.dev`. Send the
-  user's key as `Authorization: Bearer <EZSTAT_API_KEY>` on every request.
-- **Local:** `npx -y ezstat-mcp-server` with `EZSTAT_API_KEY` in its environment
-  (Node.js 18+). Optional `EZSTAT_BASE_URL` overrides the API base.
+- **Hosted (no install):** Streamable HTTP at `https://mcp.ezstat.dev`. This
+  plugin connects it for you: it sends the EzStat API key you entered in the
+  plugin settings (the `api_key` option, stored in secure storage) as
+  `Authorization: Bearer <key>` on every request.
 
 Registry name: `dev.ezstat/ezstat-mcp-server`. Source (MIT):
 https://github.com/clira-dev/ezstat-mcp-server
@@ -28,4 +28,5 @@ https://github.com/clira-dev/ezstat-mcp-server
 4. Alert deliveries retry with backoff and carry a stable `idempotency_key`, so a
    receiver can deduplicate.
 5. A tool result with `isError: true` and "No EzStat API key on this request"
-   means the key isn't configured. Ask the user to set it; don't retry blindly.
+   means the key isn't configured. Ask the user to add it in the plugin
+   settings; don't retry blindly and don't look for a key elsewhere.
