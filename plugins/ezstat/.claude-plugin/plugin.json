@@ -11,6 +11,8 @@
   "homepage": "https://ezstat.dev/mcp?ref=claude-plugin",
   "repository": "https://github.com/clira-dev/ezstat-claude-plugins",
   "license": "MIT",
+  "supportUrl": "https://github.com/clira-dev/ezstat-claude-plugins/issues",
+  "termsOfServiceUrl": "https://ezstat.dev/terms",
   "keywords": [
     "metrics",
     "monitoring",
