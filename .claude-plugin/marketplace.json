@@ -22,7 +22,8 @@
         "alerts",
         "mcp",
         "ezstat"
-      ]
+      ],
+      "version": "1.0.1"
     }
   ]
 }
